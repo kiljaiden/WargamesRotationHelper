@@ -1,0 +1,14 @@
+<Bindings>
+	<Binding name="WRH_VENTANA" header="WARGAMESRH">
+		WargamesRH:Alternar()
+	</Binding>
+	<Binding name="WRH_ACTIVO">
+		WargamesRH:Conmutar("activo")
+	</Binding>
+	<Binding name="WRH_AOE">
+		WargamesRH:CambiarAoE()
+	</Binding>
+	<Binding name="WRH_RAFAGA">
+		WargamesRH:Conmutar("rafaga")
+	</Binding>
+</Bindings>

@@ -1,0 +1,48 @@
+## Interface: 30300
+## Title: |cffd4a017Wargames|r Rotation Helper
+## Notes: Suggests your next spell for every class and spec, with proc alerts, a rotation editor and the spells you still have to train.
+## Notes-esES: Te dice qué hechizo toca en todas las clases, avisa de tus procs, sigue lo que quieras con barras e iconos, marca si el objetivo va a morir, trae editor de rotaciones y la lista de lo que te falta por entrenar.
+## Notes-esMX: Te dice qué hechizo toca en todas las clases, avisa de tus procs, sigue lo que quieras con barras e iconos, marca si el objetivo va a morir, trae editor de rotaciones y la lista de lo que te falta por entrenar.
+## Author: Don Arequipa - Líder de la Comunidad Wargames
+## X-License: Todos los derechos reservados (ver LICENCIA.txt)
+## X-Copyright: Copyright (c) 2026 Don Arequipa - Líder de la Comunidad Wargames
+## X-Dedicatoria: Creado por Don Arequipa - Líder de la Comunidad Wargames
+## X-Credits: Ideas de Rotation Master (PreZ), SpellActivationOverlay (Ennvina), What's Training? (Fusionpit) y Does It Die (JoeGG), MIT; NeedToKnow (NephMakes) y TellMeWhen (Cybeloras), GPL. Código y arte propios.
+## Version: 1.2.2
+## IconTexture: Interface\AddOns\WargamesRotationHelper\Media\Logo
+## SavedVariables: WargamesRotationHelperDB
+
+Canal.lua
+Core\Core.lua
+Core\Perfiles.lua
+Datos\Entrenamiento.lua
+Datos\Procs.lua
+Datos\Vigias.lua
+Datos\Conjuntos.lua
+Datos\Jefes.lua
+Motor\Estado.lua
+Motor\Simula.lua
+Motor\Condiciones.lua
+Motor\Rotaciones.lua
+Datos\Rotaciones.lua
+Datos\Rotaciones2.lua
+Motor\Motor.lua
+Motor\Resumen.lua
+Motor\Barras.lua
+Motor\Entrenador.lua
+Motor\Vigia.lua
+Compartir\Codec.lua
+Compartir\Envio.lua
+UI\Tema.lua
+UI\Letra.lua
+UI\Controles.lua
+Motor\Muerte.lua
+UI\Vigia.lua
+UI\Pantalla.lua
+UI\Alertas.lua
+UI\Ventana.lua
+UI\Paginas.lua
+UI\Editor.lua
+UI\PaginasVigia.lua
+UI\PaginasMas.lua
+UI\Minimapa.lua
