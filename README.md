@@ -11,6 +11,10 @@ Te enseña qué hechizo toca y por qué. **Solo aconseja: nunca lanza nada por t
 > [!NOTE]
 > **[Descargar la versión 1.2.2](https://github.com/kiljaiden/WargamesRotationHelper/releases/latest)**
 
+<p align="center">
+  <img src="captura.png" alt="Wargames Rotation Helper en el juego" width="900">
+</p>
+
 ## Funciones
 
 ### Rotaciones
