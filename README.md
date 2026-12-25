@@ -6,10 +6,10 @@
 
 Te enseña qué hechizo toca y por qué. **Solo aconseja: nunca lanza nada por ti.**
 
-![versión](https://img.shields.io/badge/versión-1.2.2-blue) ![WoW](https://img.shields.io/badge/WoW-3.3.5a-orange) ![idioma](https://img.shields.io/badge/idioma-español-green)
+![versión](https://img.shields.io/badge/versión-1.3.0-blue) ![WoW](https://img.shields.io/badge/WoW-3.3.5a-orange) ![idioma](https://img.shields.io/badge/idioma-español-green)
 
 > [!NOTE]
-> **[Descargar la versión 1.2.2](https://github.com/kiljaiden/WargamesRotationHelper/releases/latest)**
+> **[Descargar la versión 1.3.0](https://github.com/kiljaiden/WargamesRotationHelper/releases/latest)**
 
 <p align="center">
   <img src="captura.png" alt="Wargames Rotation Helper en el juego" width="900">

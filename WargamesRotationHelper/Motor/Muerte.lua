@@ -173,7 +173,7 @@ local function Vestir(c, o)
 		if o.relleno == "degradado" then c.tex:SetGradientAlpha("HORIZONTAL", r, g, b, 0, r, g, b, o.alfa) else c.tex:SetGradientAlpha("HORIZONTAL", r, g, b, o.alfa, r, g, b, o.alfa) end
 	end
 	if o.borde then c.m:SetBackdropBorderColor(o.colorBorde[1], o.colorBorde[2], o.colorBorde[3], 1) end
-	c.txt:SetFont("Fonts\\FRIZQT__.TTF", o.tamTexto, "OUTLINE"); c.txt:SetTextColor(1, 0.9, 0.5)
+	A.Fuente(c.txt, "Fonts\\FRIZQT__.TTF", o.tamTexto); c.txt:SetTextColor(1, 0.9, 0.5)
 	c.cal:SetTexture(CALAVERA[o.calavera] or CALAVERA.banda)
 end
 
@@ -214,7 +214,7 @@ function M:Crear()
 	T:Panel(f, "fondo", "bordeSuave", 0.85)
 	f.bar = CreateFrame("StatusBar", nil, f); f.bar:SetPoint("TOPLEFT", 1, -1); f.bar:SetPoint("BOTTOMRIGHT", -1, 1)
 	f.bar:SetStatusBarTexture("Interface\\TargetingFrame\\UI-StatusBar"); f.bar:SetMinMaxValues(0, 1)
-	f.nombre = f.bar:CreateFontString(nil, "OVERLAY"); f.nombre:SetFont("Fonts\\FRIZQT__.TTF", 10, "OUTLINE"); f.nombre:SetPoint("LEFT", 4, 0)
+	f.nombre = f.bar:CreateFontString(nil, "OVERLAY"); A.Fuente(f.nombre, "Fonts\\FRIZQT__.TTF", 10); f.nombre:SetPoint("LEFT", 4, 0)
 	local c = CreateFrame("Frame", nil, f); c:SetAllPoints(); c:SetFrameLevel(f:GetFrameLevel() + 14); c:EnableMouse(true); c:RegisterForDrag("LeftButton")
 	T:Panel(c, "panel", "oro", 0.2)
 	local t = T:Texto(c, 11, "oro"); t:SetPoint("BOTTOM", c, "TOP", 0, 3); t:SetText("¿Muere?")
@@ -229,6 +229,8 @@ function M:Aplicar()
 	local f, o = self.f, A.db.muere
 	if not f then return end
 	f:SetWidth(o.ancho); f:SetHeight(o.alto)
+	A.Fuente(f.nombre, "Fonts\\FRIZQT__.TTF", 10)
+	do local r, g, b = f.bar:GetStatusBarColor(); f.bar:SetStatusBarTexture(A.TexBarra()); f.bar:SetStatusBarColor(r, g, b) end
 	f:ClearAllPoints(); f:SetPoint(o.pos[1], UIParent, o.pos[2], o.pos[3], o.pos[4])
 	for _, c in pairs(capas) do c.vestida = nil end
 	A.Mostrar(f.mover, A.Pantalla.moviendo and o.propia)

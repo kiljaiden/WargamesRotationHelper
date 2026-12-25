@@ -27,8 +27,8 @@ end
 
 local function Medir(f, tam)
 	f:SetWidth(tam); f:SetHeight(tam)
-	f.tecla:SetFont("Fonts\\ARIALN.TTF", math.max(9, tam * 0.26), "OUTLINE")
-	f.num:SetFont("Fonts\\FRIZQT__.TTF", math.max(10, tam * 0.36), "OUTLINE")
+	A.Fuente(f.tecla, "Fonts\\ARIALN.TTF", math.max(9, tam * 0.26))
+	A.Fuente(f.num, "Fonts\\FRIZQT__.TTF", math.max(10, tam * 0.36))
 end
 
 function P:Crear()
@@ -81,7 +81,7 @@ function P:Aplicar()
 	self.f:SetAlpha(o.alfa)
 	Medir(self.main, o.tam)
 	self.halo:SetWidth(o.tam * 1.42); self.halo:SetHeight(o.tam * 1.42)
-	self.modo:SetFont("Fonts\\ARIALN.TTF", math.max(9, o.tam * 0.2), "OUTLINE"); self.modo:SetTextColor(0.5, 0.9, 1)
+	A.Fuente(self.modo, "Fonts\\ARIALN.TTF", math.max(9, o.tam * 0.2)); self.modo:SetTextColor(0.5, 0.9, 1)
 	for i, f in ipairs(self.sig) do
 		Medir(f, o.tamSig); f:ClearAllPoints()
 		f:SetPoint("BOTTOMLEFT", self.main, "BOTTOMRIGHT", 5 + (i - 1) * (o.tamSig + 4), 0)

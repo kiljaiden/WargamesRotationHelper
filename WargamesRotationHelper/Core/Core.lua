@@ -155,6 +155,14 @@ A:On("PLAYER_LOGIN", function()
 end)
 
 -- Avisa a las piezas de que cambió algún ajuste
+-- Letra y barra elegidas en Ajustes (o por JaidenUI+); si no, la de serie de cada texto
+function A.Fuente(fs, serie, tam)
+	local d = A.db and A.db.letra or {}
+	tam = math.max(6, tam * (d.letra or 1))
+	if (d.font or "") == "" or not fs:SetFont(d.font, tam, "OUTLINE") then fs:SetFont(serie, tam, "OUTLINE") end
+end
+function A.TexBarra() local d = A.db and A.db.letra; return d and (d.barra or "") ~= "" and d.barra or "Interface\\TargetingFrame\\UI-StatusBar" end
+
 function A:Aplicar()
 	if not A.listo then return end
 	A.Pantalla:Aplicar()

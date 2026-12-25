@@ -9,14 +9,17 @@ local Mostrar = A.Mostrar
 local INTERROGANTE = "Interface\\Icons\\INV_Misc_QuestionMark"
 
 -- (1.2.1) letra de las ventanas (UI/Letra.lua): WargamesRotationHelperDB.letra = { font, letra }
--- Los iconos, vigías y alertas de combate tienen sus propios tamaños: no se tocan.
+-- (1.3.0) La fuente, la barra y el tamaño valen también para el icono, los vigías y «¿Muere?».
 local LT = ns.Letra
+LT.hayBarras = true
+LT.onChange = function() A:Aplicar() end
+LT.escalaPropia = { leer = function() return A.db.ventana.escala or 1 end, poner = function(v) A.db.ventana.escala = v end }
 LT:Init(function()
 	if not A.db then return nil end
 	A.db.letra = A.db.letra or {}
 	return A.db.letra
 end)
-for _, n in ipairs({ "WargamesRHFrame", "WargamesRHBienvenida", "WargamesRHMuerte" }) do LT:Add(n) end
+for _, n in ipairs({ "WargamesRHFrame", "WargamesRHBienvenida" }) do LT:Add(n) end
 
 -- ---------------------------------------------------------------- piezas comunes
 
@@ -143,10 +146,9 @@ Pg.pantalla = function(p)
 	a:Deslizador("Espera como mucho", 0, 60, 1, function() return A.db.guardar.max end, function(v) A.db.guardar.max = v end, function(v) return math.floor(v + 0.5) .. " s" end)
 	a:Titulo("Ventana")
 	a:Deslizador("Tamaño de esta ventana (al volver a abrirla)", 0.7, 1.3, 0.05, Get("ventana", "escala"), Set("ventana", "escala"), pct)
-	local fuentes = {}
-	for _, f in ipairs(LT.FontList()) do fuentes[#fuentes + 1] = { f[1], f[2] } end
-	a:Opciones("Fuente de las ventanas", fuentes, function() return LT.DB().font end, function(v) LT:Set("font", v) end, 112)
-	a:Deslizador("Tamaño de letra de las ventanas", 0.8, 1.6, 0.05, function() return LT.DB().letra end, function(v) LT:Set("letra", v) end, pct)
+	a:Rueda("Fuente (ventanas, iconos y vigías)", LT.FontList, function() return LT.DB().font end, function(v) LT:Set("font", v) end)
+	a:Rueda("Barras (vigías y «¿Muere?»)", LT.BarList, function() return LT.DB().barra end, function(v) LT:Set("barra", v) end)
+	a:Deslizador("Tamaño de letra", 0.8, 1.6, 0.05, function() return LT.DB().letra end, function(v) LT:Set("letra", v) end, pct)
 	a:Casilla("Botón en el minimapa", function() return not A.db.minimapa.oculto end, function(v) A.db.minimapa.oculto = not v end)
 
 	local b = Co.Form(p, 385, 56, 345)

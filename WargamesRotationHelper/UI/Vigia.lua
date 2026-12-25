@@ -34,7 +34,7 @@ local function Pieza(m)
 	return f
 end
 
-local function Fuente(fs, tam) fs:SetFont("Fonts\\FRIZQT__.TTF", tam, "OUTLINE"); fs:SetTextColor(1, 1, 1) end
+local function Fuente(fs, tam) A.Fuente(fs, "Fonts\\FRIZQT__.TTF", tam); fs:SetTextColor(1, 1, 1) end
 
 local function Vestir(f, g)
 	f.txt:ClearAllPoints(); f.tiempo:ClearAllPoints(); f.cuenta:ClearAllPoints(); f.ico:ClearAllPoints()
@@ -45,6 +45,7 @@ local function Vestir(f, g)
 		f.ico:SetPoint("TOPLEFT", 1, -1); f.ico:SetWidth(g.alto - 2); f.ico:SetHeight(g.alto - 2)
 		f.bar:ClearAllPoints(); f.bar:SetPoint("TOPLEFT", izq, -1); f.bar:SetPoint("BOTTOMRIGHT", -1, 1); f.bar:Show()
 		f.anchoBarra = g.ancho - izq - 1
+		do local r, v, b = f.bar:GetStatusBarColor(); f.bar:SetStatusBarTexture(A.TexBarra()); f.bar:SetStatusBarColor(r, v, b) end
 		f.chispa:SetHeight(g.alto * 1.8)
 		f.cd:Hide()
 		local h = math.max(8, math.min(16, g.alto * 0.6))

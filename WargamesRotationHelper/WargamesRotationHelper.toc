@@ -8,7 +8,7 @@
 ## X-Copyright: Copyright (c) 2026 Don Arequipa - Líder de la Comunidad Wargames
 ## X-Dedicatoria: Creado por Don Arequipa - Líder de la Comunidad Wargames
 ## X-Credits: Ideas de Rotation Master (PreZ), SpellActivationOverlay (Ennvina), What's Training? (Fusionpit) y Does It Die (JoeGG), MIT; NeedToKnow (NephMakes) y TellMeWhen (Cybeloras), GPL. Código y arte propios.
-## Version: 1.2.2
+## Version: 1.3.0
 ## IconTexture: Interface\AddOns\WargamesRotationHelper\Media\Logo
 ## SavedVariables: WargamesRotationHelperDB
 
